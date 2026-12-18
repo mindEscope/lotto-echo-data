@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로또에코 (LottoEcho) 안내</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --border: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    ul {
+      margin: 0 0 22px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    li + li { margin-top: 6px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    footer {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="badge">LottoEcho · 100% 과거 당첨 사실 대조</span>
+      <h1>로또에코 (LottoEcho)</h1>
+      <p>
+        로또에코는 번호 추천이나 당첨 예측을 하지 않고, 1회차부터 최신 회차까지의 공식 당첨 기록을 바탕으로
+        사용자가 고른 번호나 오프라인 용지의 유사성을 객관적으로 대조해 주는 비공식 참고용 앱입니다.
+      </p>
+      <ul>
+        <li>1회차 ~ 최신 회차 전회차 유사성 대조 및 가상 타임머신 시뮬레이션</li>
+        <li>오프라인 로또 6/45 용지 QR 스캔 확인 및 기기 내 폴더 보관함</li>
+        <li>실제 동행복권 비너스 2 제원 기반 3D 물리 추첨기</li>
+        <li>당첨금 수령 안내 및 세금 실수령액 계산기</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./privacy.html">개인정보처리방침 보기</a>
+        <a class="btn" href="./lotto_history.json">공개 당첨번호 데이터 (JSON)</a>
+      </div>
+    </section>
+    <footer>
+      본 앱은 동행복권 및 복권위원회와 무관한 비공식 참고용 앱이며, 만 19세 미만은 복권을 구매할 수 없습니다.
+    </footer>
+  </main>
+</body>
+</html>
