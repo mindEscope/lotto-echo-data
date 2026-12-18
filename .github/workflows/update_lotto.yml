@@ -1,0 +1,39 @@
+name: Update LottoEcho Public Data
+
+on:
+  schedule:
+    # 매주 토요일 KST 21:05, 21:25, 21:55 (UTC 토요일 12:05, 12:25, 12:55)
+    - cron: '5 12 * * 6'
+    - cron: '25 12 * * 6'
+    - cron: '55 12 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest lotto draws and stores
+        run: python3 scripts/update_lotto.py
+
+      - name: Commit and push updated data
+        run: |
+          if [ -n "$(git status --porcelain lotto_history.json stores)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add lotto_history.json stores
+            git commit -m "Update lotto draw data"
+            git push
+          else
+            echo "No new lotto data changes."
+          fi
