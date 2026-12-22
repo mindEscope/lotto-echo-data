@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로또에코 (LottoEcho) — 고객 지원 및 안내</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #60a5fa;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 6px;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin: 0 0 10px;
+      color: var(--accent);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .lang-divider {
+      margin: 28px 0 18px;
+      border: 0;
+      border-top: 1px solid var(--border);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>로또에코 (LottoEcho) 고객 지원</h1>
+      <p class="sub">번호 추천·예측 없는 100% 과거 당첨 사실 대조 · 가상 물리 추첨기 · 보관함 앱</p>
+    </header>
+
+    <section class="card">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <ul>
+        <li><strong>Q. 당첨 번호를 추천하거나 AI로 예측해 주나요?</strong><br />
+          아니요. 로또에코는 번호 추천이나 당첨 예측을 전혀 하지 않으며, 1회차부터 최신 회차까지의 공식 당첨 기록과 선택한 번호의 일치 사실을 객관적으로 대조해 드리는 참고용 앱입니다.</li>
+        <li><strong>Q. 내가 저장한 번호나 QR 스캔 기록이 서버로 전송되나요?</strong><br />
+          아니요. 저장한 번호·폴더·설정은 모두 사용자 기기 내부에만 보관되며 외부 서버로 전송되지 않습니다. 카메라 권한 역시 오프라인 복권 용지 QR 판독 용도로만 기기 내에서 즉시 사용됩니다.</li>
+        <li><strong>Q. 최신 회차는 언제 반영되나요?</strong><br />
+          매주 토요일 추첨 이후 자동으로 최신 회차가 반영되며, 메뉴 및 설정 &gt; 최신 회차 확인에서 직접 갱신할 수도 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>문의 및 오류 제보</h2>
+      <p>앱 사용 중 불편한 점, 오류 제보, 개선 아이디어는 앱 안의 <strong>메뉴 및 설정 &gt; 개발자에게 의견 · 오류 보내기</strong>를 통해 바로 전달해 주실 수 있습니다.</p>
+      <p>관련 정책: <a href="./privacy.html">개인정보처리방침 보기 (Privacy Policy)</a></p>
+    </section>
+
+    <hr class="lang-divider" />
+
+    <section class="card">
+      <h2>LottoEcho Support (English)</h2>
+      <p>LottoEcho is an unofficial historical lottery comparison &amp; utility app for Korea Lotto 6/45. It does <strong>not</strong> sell lottery tickets, facilitate gambling, or predict/recommend winning numbers.</p>
+      <ul>
+        <li>All saved numbers, folders, and preferences are stored strictly on your device.</li>
+        <li>Camera access is optional and used solely for on-device QR scanning of paper tickets.</li>
+        <li>To report bugs or send feedback, please open <strong>Menu &amp; Settings &gt; Send Feedback / Report Issue</strong> inside the app.</li>
+        <li><a href="./privacy.html">Read our Privacy Policy</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      © LottoEcho · Unofficial Reference Utility · Must be 19+ to purchase lottery tickets in Korea.
+    </footer>
+  </div>
+</body>
+</html>

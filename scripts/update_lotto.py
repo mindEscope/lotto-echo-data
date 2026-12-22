@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 HISTORY_PATH = ROOT_DIR / "lotto_history.json"
 STORES_DIR = ROOT_DIR / "stores"
+DETAILS_DIR = ROOT_DIR / "details"
 
 HEADERS = {
     "User-Agent": (
@@ -44,7 +45,7 @@ def fetch_json(url: str, referer: str, timeout: float = 8.0) -> dict | None:
         return None
 
 
-def fetch_round_draw(round_no: int) -> dict | None:
+def fetch_round_draw_and_detail(round_no: int) -> tuple[dict, dict] | None:
     ts = int(time.time() * 1000)
     url = (
         f"https://www.dhlottery.co.kr/lt645/selectPstLt645Info.do"
@@ -90,13 +91,14 @@ def fetch_round_draw(round_no: int) -> dict | None:
     if bonus < 1 or bonus > 45 or bonus in nums:
         return None
 
-    return {
+    draw_entry = {
         "r": epsd,
         "n": nums,
         "b": bonus,
         "w1": first_winners,
         "p1": first_prize,
     }
+    return draw_entry, decoded
 
 
 def fetch_stores(round_no: int, rank: int) -> list[dict] | None:
@@ -159,15 +161,22 @@ def main() -> int:
     latest_round = max(by_round)
     added_rounds: list[int] = []
 
+    DETAILS_DIR.mkdir(parents=True, exist_ok=True)
     for target in range(latest_round + 1, latest_round + 13):
         if target > latest_round + 1:
             time.sleep(0.45)
-        draw = fetch_round_draw(target)
-        if draw is None:
+        fetched = fetch_round_draw_and_detail(target)
+        if fetched is None:
             break
+        draw, raw_detail = fetched
         by_round[target] = draw
         added_rounds.append(target)
-        print(f"[추가] {target}회 당첨번호 반영 완료: {draw['n']} + {draw['b']}")
+        detail_path = DETAILS_DIR / f"{target}.json"
+        detail_path.write_text(
+            json.dumps(raw_detail, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        print(f"[추가] {target}회 당첨번호·상세 반영 완료: {draw['n']} + {draw['b']}")
 
     if added_rounds:
         sorted_draws = [by_round[r] for r in sorted(by_round)]
@@ -186,10 +195,21 @@ def main() -> int:
     else:
         print(f"[유지] 새 회차 없음 (현재 최신 {latest_round}회)")
 
-    # 최근 5개 회차의 1·2등 판매점 캐시 보충 (이미 있는 파일은 건너뜀)
+    # 최근 5개 회차의 1~5등 상세(details) 및 1·2등 판매점 캐시 보충 (이미 있는 파일은 건너뜀)
     STORES_DIR.mkdir(parents=True, exist_ok=True)
+    DETAILS_DIR.mkdir(parents=True, exist_ok=True)
     recent_rounds = sorted(by_round)[-5:]
     for r in recent_rounds:
+        detail_path = DETAILS_DIR / f"{r}.json"
+        if not detail_path.exists():
+            time.sleep(0.35)
+            fetched = fetch_round_draw_and_detail(r)
+            if fetched is not None:
+                detail_path.write_text(
+                    json.dumps(fetched[1], ensure_ascii=False, separators=(",", ":")),
+                    encoding="utf-8",
+                )
+                print(f"[상세] {r}회 1~5등 상세 저장 -> {detail_path.name}")
         for rank in (1, 2):
             out_path = STORES_DIR / f"{r}_r{rank}.json"
             if out_path.exists():
